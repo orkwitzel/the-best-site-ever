@@ -20,10 +20,29 @@
         place-items: center;
       }
 
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      /* Keep every image inside the viewport so the page doesn't
+         overflow horizontally and zoom out on mobile. */
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+
       audio {
         position: fixed;
         bottom: 5px;
         left: 2px;
+        max-width: 90vw;
+      }
+
+      .main-card,
+      .second-card {
+        max-width: 100%;
+        box-sizing: border-box;
       }
 
       .main-card {
@@ -37,6 +56,20 @@
 
       .img1 {
         width: 80%;
+      }
+
+      /* The image gallery is a flex row; let it wrap and shrink so the
+         three images stack instead of overflowing narrow screens. */
+      .gallery {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .gallery img {
+        flex: 1 1 200px;
+        min-width: 0;
+        object-fit: contain;
       }
 
       footer {
@@ -120,7 +153,7 @@
     <div>
       <h1>גליירת התמונות שלי</h1>
       <h2>bottom text</h2>
-      <div style="display: flex">
+      <div class="gallery">
         <img src="mogobe_yetzira.jpg" alt="mogobe_yetzira" />
         <img src="images.jpg" alt="images" />
         <img src="mogobitornado.jpg" alt="mogobitornado" />
